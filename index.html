@@ -52,6 +52,7 @@
 
     const DISCORD_URL = "https://discord.gg/mTv537jbD";
     const NOTIFY_EMAIL = "erick.soto0@yahoo.com";
+    const DRUMSTRUCTOR_URL = "https://drumstructor.com/app.php?kit=DK-9C4589-240214-223738-657001";
 
     const DRUMMERS = [
   {
@@ -958,7 +959,6 @@
       "Signature Gear"
     ]
   },
-
   {
     "id": "simon-phillips",
     "container": "palladium",
@@ -3231,6 +3231,7 @@
         navTop10: "Make Your Own Top 10",
         navPropose: "Speak Up / Propose Update",
         navDiscord: "Join Discord",
+        navDrumstructor: "My 3D Kit",
         whyTitle: "Why This List Exists",
         whyBody: "Great drumming cannot be measured by speed alone. The purpose of this project is to recognize and categorize the world’s finest drummers across multiple pillars: technical mastery and musicality, the artistic caliber of their music, cultural impact, studio recording excellence, commitment to education and clinics, and the ability to innovate and collaborate—serving not just their own ego, but advancing the global drumming community as a whole.",
         tasteTitle: "A Note on Taste & Perspective",
@@ -3250,7 +3251,7 @@
         suggestBtn: "Suggest Move / Edit",
         backHome: "← Back to All 6 Containers",
         discussionTitle: "Community Drum Room & Feedback",
-        discussionDesc: "Debate placements, share favorite performances, or join our Discord server to connect directly with fellow drummers.",
+        discussionDesc: "Debate placements, share favorite performances, check out my 3D Drumstructor kit setup, or join our Discord server to connect directly with fellow drummers.",
         modalTitle: "Speak Up — Propose a List Update",
         modalDesc: "Your suggestion is sent directly to the curator (erick.soto0@yahoo.com) for review.",
         actionType: "Proposal Type",
@@ -3280,7 +3281,9 @@
         copyLinkBtn: "Copy Share Link",
         copiedBtn: "Link Copied!",
         shareFbBtn: "Share on Facebook",
-        sharedBannerTitle: "Shared Community Top 10 List"
+        sharedBannerTitle: "Shared Community Top 10 List",
+        contactUs: "Contact Us",
+        drumstructorFooter: "My Drumstructor Profile"
       },
       es: {
         siteTitle: "Lista Definitiva de los Mejores Bateristas del Mundo",
@@ -3289,6 +3292,7 @@
         navTop10: "Arma Tu Top 10",
         navPropose: "Opina / Proponer Cambio",
         navDiscord: "Unirse a Discord",
+        navDrumstructor: "Mi Batería 3D",
         whyTitle: "Por Qué Existe Esta Lista",
         whyBody: "La grandeza en la batería no puede medirse solo por la velocidad. El propósito de este proyecto es reconocer y categorizar a los mejores bateristas del mundo bajo múltiples pilares: dominio técnico y musicalidad, nivel artístico de su música, impacto cultural, excelencia de grabación en estudio, compromiso con la educación y clínicas, y capacidad de innovar y colaborar—sirviendo no solo a su propio ego, sino haciendo crecer a toda la comunidad mundial de bateristas.",
         tasteTitle: "Una Nota Sobre Gustos y Perspectiva",
@@ -3308,7 +3312,7 @@
         suggestBtn: "Sugerir Cambio / Editar",
         backHome: "← Volver a los 6 Contenedores",
         discussionTitle: "Sala Comunitaria de Bateristas",
-        discussionDesc: "Debate ubicaciones, comparte presentaciones favoritas o únete a nuestro servidor de Discord para conectar con otros bateristas.",
+        discussionDesc: "Debate ubicaciones, comparte presentaciones favoritas, mira mi configuración 3D en Drumstructor o únete a nuestro servidor de Discord para conectar con otros bateristas.",
         modalTitle: "Opina — Proponer una Actualización",
         modalDesc: "Tu sugerencia se envía directamente al correo del curador (erick.soto0@yahoo.com) para su revisión.",
         actionType: "Tipo de Propuesta",
@@ -3338,7 +3342,9 @@
         copyLinkBtn: "Copiar Enlace",
         copiedBtn: "¡Enlace Copiado!",
         shareFbBtn: "Compartir en Facebook",
-        sharedBannerTitle: "Lista Top 10 Compartida por la Comunidad"
+        sharedBannerTitle: "Lista Top 10 Compartida por la Comunidad",
+        contactUs: "Contáctanos",
+        drumstructorFooter: "Mi Perfil Drumstructor"
       }
     };
 
@@ -3671,6 +3677,14 @@
                   {t.navPropose}
                 </button>
                 <a
+                  href={DRUMSTRUCTOR_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-emerald-500/15 text-emerald-200 border border-emerald-400/35 hover:bg-emerald-500/25 transition"
+                >
+                  {t.navDrumstructor} ↗
+                </a>
+                <a
                   href={DISCORD_URL}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -3879,6 +3893,14 @@
                     >
                       {t.navPropose}
                     </button>
+                    <a
+                      href={DRUMSTRUCTOR_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 rounded-xl bg-emerald-600/25 text-emerald-200 border border-emerald-400/40 font-semibold text-sm hover:bg-emerald-600/40 transition"
+                    >
+                      {t.navDrumstructor} ↗
+                    </a>
                     <a
                       href={DISCORD_URL}
                       target="_blank"
@@ -4464,14 +4486,27 @@
           <footer className="border-t border-zinc-800/80 bg-zinc-950/90 py-6 px-4 text-center text-xs text-zinc-500">
             <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
               <span>© 2026 {t.siteTitle} — Curated by Erick Soto</span>
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-4">
+                <a href={DRUMSTRUCTOR_URL} target="_blank" rel="noopener noreferrer" className="text-emerald-400 hover:text-emerald-300">
+                  {t.drumstructorFooter} ↗
+                </a>
                 <a href={DISCORD_URL} target="_blank" rel="noopener noreferrer" className="text-indigo-400 hover:text-indigo-300">
                   Discord Community ↗
                 </a>
                 <button onClick={() => openProposal("", "palladium")} className="text-amber-400 hover:text-amber-300">
                   {t.navPropose}
                 </button>
+                <a href={`mailto:${NOTIFY_EMAIL}?subject=Best%20Drummers%20List%20-%20Contact`} className="text-sky-400 hover:text-sky-300">
+                  {t.contactUs}
+                </a>
               </div>
+            </div>
+            <div className="mt-4 flex justify-center">
+              <img
+                src="https://visitor-badge.laobi.icu/badge?page_id=sot13-cloud.world-class-drummers&left_color=%2318181B&right_color=%23D97706&left_text=Visitors"
+                alt="Visitor Counter"
+                className="h-5 opacity-90"
+              />
             </div>
           </footer>
 
@@ -4617,7 +4652,7 @@
                   </button>
 
                   <a
-                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(posterModal.shareUrl)}&quote=${encodeURIComponent("See my Top 10 drummers!")}`}
+                    href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(posterModal.shareUrl)}"e=${encodeURIComponent("See my Top 10 drummers!")}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="block w-full text-center py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs"
