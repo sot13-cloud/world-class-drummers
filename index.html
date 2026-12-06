@@ -3378,7 +3378,7 @@
 
     async function triggerEmailNotification(payload) {
       try {
-        await fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, {
+        const res = await fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -3390,9 +3390,14 @@
             ...payload
           })
         });
-        return true;
+        let data = null;
+        try { data = await res.json(); } catch (e) {}
+        // FormSubmit answers success:"true"/true on delivery; anything else (e.g. not yet activated) is a failure
+        const ok = res.ok && data && (data.success === true || data.success === "true");
+        if (!ok) console.warn("FormSubmit did not accept the submission:", res.status, data);
+        return ok;
       } catch (err) {
-        console.warn("FormSubmit network fallback triggered:", err);
+        console.warn("FormSubmit network error:", err);
         return false;
       }
     }
@@ -3525,7 +3530,7 @@
         e.preventDefault();
         setProposalStatus("sending");
         const containerObj = CONTAINERS.find(c => c.id === proposalForm.container);
-        await triggerEmailNotification({
+        const proposalOk = await triggerEmailNotification({
           subject: `[Best Drummers List] Proposal: ${proposalForm.type.toUpperCase()} - ${proposalForm.drummer || "New Entry"}`,
           Proposal_Type: proposalForm.type,
           Drummer_Name: proposalForm.drummer,
@@ -3533,7 +3538,7 @@
           Submitted_By: proposalForm.author || "Anonymous Visitor",
           Reasoning: proposalForm.reason
         });
-        setProposalStatus("sent");
+        setProposalStatus(proposalOk ? "sent" : "error");
       };
 
       const addPickToTop10 = (name) => {
@@ -4626,6 +4631,13 @@
                       />
                     </div>
 
+                    {proposalStatus === "error" && (
+                      <p className="text-xs text-red-400">
+                        {lang === "es"
+                          ? "No se pudo enviar la notificación. Inténtalo de nuevo más tarde."
+                          : "The notification could not be sent. Please try again later."}
+                      </p>
+                    )}
                     <button
                       type="submit"
                       disabled={proposalStatus === "sending"}
