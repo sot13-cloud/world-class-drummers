@@ -52,6 +52,8 @@
 
     const DISCORD_URL = "https://discord.gg/mTv537jbD";
     const NOTIFY_EMAIL = "erick.soto0@yahoo.com";
+    // Create a free form at https://formspree.io and paste its Form Endpoint URL here (looks like https://formspree.io/f/abcdwxyz)
+    const FORMSPREE_URL = "https://formspree.io/f/mkjbnynl";
     const DRUMSTRUCTOR_URL = "https://drumstructor.com/app.php?kit=DK-9C4589-240214-223738-657001";
     const DONATE_URL = "https://www.paypal.com/donate/?business=K2CTDGDCZY5BC&amount=2&no_recurring=0&item_name=Make+this+web+site+better+with+a+domain¤cy_code=USD";
 
@@ -3377,27 +3379,29 @@
     }
 
     async function triggerEmailNotification(payload) {
+      if (!FORMSPREE_URL || FORMSPREE_URL.startsWith("PASTE_")) {
+        console.warn("Formspree URL is not set. Add it to FORMSPREE_URL.");
+        return false;
+      }
       try {
-        const res = await fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, {
+        const { subject, ...fields } = payload;
+        const res = await fetch(FORMSPREE_URL, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
             "Accept": "application/json"
           },
           body: JSON.stringify({
-            _subject: payload.subject || "Definitive World's Best Drummers List — New Submission",
-            _template: "table",
-            ...payload
+            _subject: subject || "Definitive World's Best Drummers List: New Submission",
+            ...fields
           })
         });
         let data = null;
         try { data = await res.json(); } catch (e) {}
-        // FormSubmit answers success:"true"/true on delivery; anything else (e.g. not yet activated) is a failure
-        const ok = res.ok && data && (data.success === true || data.success === "true");
-        if (!ok) console.warn("FormSubmit did not accept the submission:", res.status, data);
-        return ok;
+        if (!res.ok) console.warn("Formspree did not accept the submission:", res.status, data);
+        return res.ok;
       } catch (err) {
-        console.warn("FormSubmit network error:", err);
+        console.warn("Formspree network error:", err);
         return false;
       }
     }
@@ -3628,15 +3632,19 @@
           likes: 1
         };
         setCommunityLists([newEntry, ...communityLists]);
-        await triggerEmailNotification({
+        const top10Ok = await triggerEmailNotification({
           subject: `[Best Drummers List] New Top 10 Published by ${authorName}`,
           Author: authorName,
           Note: top10Note.trim() || "(No note)",
           Top_10_Ranking: top10Picks.map((p, i) => `#${i + 1} ${p}`).join(" | ")
         });
-        alert(lang === "es"
-          ? "¡Tu Top 10 ha sido publicado en el muro y notificado a Erick!"
-          : "Your Top 10 has been published to the wall and sent to Erick!");
+        alert(top10Ok
+          ? (lang === "es"
+              ? "¡Tu Top 10 ha sido publicado en el muro y notificado a Erick!"
+              : "Your Top 10 has been published to the wall and sent to Erick!")
+          : (lang === "es"
+              ? "Tu Top 10 se publicó en el muro, pero no se pudo enviar la notificación por correo."
+              : "Your Top 10 was published to the wall, but the email notification could not be sent."));
       };
 
       const top10Suggestions = useMemo(() => {
@@ -4634,8 +4642,10 @@
                     {proposalStatus === "error" && (
                       <p className="text-xs text-red-400">
                         {lang === "es"
-                          ? "No se pudo enviar la notificación. Inténtalo de nuevo más tarde."
-                          : "The notification could not be sent. Please try again later."}
+                          ? "No se pudo enviar la notificación. Escríbele directamente a "
+                          : "The notification could not be sent. Please email "}
+                        <a href={`mailto:${NOTIFY_EMAIL}?subject=Best%20Drummers%20List%20-%20Proposal`} className="underline">{NOTIFY_EMAIL}</a>
+                        {lang === "es" ? "." : " directly."}
                       </p>
                     )}
                     <button
